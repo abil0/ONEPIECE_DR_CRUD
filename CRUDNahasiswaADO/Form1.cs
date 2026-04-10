@@ -110,5 +110,12 @@ namespace CRUDMahasiswaADO
             txtalamat.Clear();
             txtkodeprodi.Clear();
         }
-    }
+        private void form1_Load(object sender, EventArgs e)
+        {
+            cmbJK.items.Clear();
+            cmbJK.items.add("L");
+            cmbJK.Items.add("R");
+
+
+        }
 }
