@@ -1,4 +1,4 @@
-﻿namespace CRUDNahasiswaADO
+﻿namespace CRUDMahasiswaADO
 {
     partial class Form1
     {

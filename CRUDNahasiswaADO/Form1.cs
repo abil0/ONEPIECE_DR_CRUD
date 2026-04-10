@@ -87,7 +87,7 @@ namespace CRUDMahasiswaADO
 
             }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void datagridview1_cellclick(object sender, EventArgs e)
         {
 
         }
