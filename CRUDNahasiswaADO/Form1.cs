@@ -89,6 +89,8 @@ namespace CRUDMahasiswaADO
 
         private void datagridview1_cellclick(object sender, EventArgs e)
         {
+            if(e.RowIndex <= 0)
+            { DataGridViewRow row =}
 
         }
     }
