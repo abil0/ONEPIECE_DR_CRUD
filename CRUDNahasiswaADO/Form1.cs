@@ -100,5 +100,15 @@ namespace CRUDMahasiswaADO
             }
 
         }
+
+        private void clearform()
+        {
+            txtnim.Clear();
+            txtnama.Clear();
+            txtjeniskelamin.Clear();
+            txttanggallahir.Clear();
+            txtalamat.Clear();
+            txtkodeprodi.Clear();
+        }
     }
 }
