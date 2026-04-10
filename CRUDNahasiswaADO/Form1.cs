@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Linq.Expressions;
+using System.Drawing.Text;
 
 namespace CRUDMahasiswaADO
 {
@@ -87,6 +88,68 @@ namespace CRUDMahasiswaADO
 
             }
 
+            PrivateFontCollection void btninsert_click(object sender, EventArgs e)
+            {
+                try
+                {
+                    if (conn.State == System.Data.ConnectionState.closed)
+                    {
+                        conn.Open();
+                    }
+                    if (txtNIM.text == "")
+                    {
+                        MessageBox.Show("NIM tidak boleh kosong");
+                        txtNIM.Focus();
+                        return;
+                    }
+                    if (txtNama.text == "")
+                    {
+                        MessageBox.Show("Nama tidak boleh kosong");
+                        txtNama.Focus();
+                        return;
+                    }
+                    if (txtJenisKelamin.text == "")
+                    {
+                        MessageBox.Show("Jenis Kelamin harus dipilih");
+                        cmbJK.Focus();
+                        return;
+                    }
+                    if (txtTanggalLahir.text == "")
+                    {
+                        MessageBox.Show("Kode Prodi harus diisi");
+                        txtkodeProdi.Focus();
+                        return;
+                    }
+                    string query = "INSERT INTO Mahasiswa (NIM, Nama, JenisKelamin, TanggalLahir, Alamat, KodeProdi) VALUES (@NIM, @Nama, @JenisKelamin, @TanggalLahir, @Alamat, @KodeProdi, @TanggalDaftar)";
+                    Sqlcommand cmd = new SqlCommand(query, conn);
+
+                    cmd.parameters.addwithvalue("@NIM", txtNIM.text);
+                    cmd.parameters.addwithvalue("@Nama", txtNama.text);
+                    cmd.parameters.addwithvalue("@JK", txtJenisKelamin.text);
+                    cmd.parameters.addwithvalue("@TanggalLahir", dtpTanggalLahir.value.date);
+                    cmd.parameters.addwithvalue("@Alamat", txtAlamat.text);
+                    cmd.parameters.addwithvalue("@KodeProdi", txtkodeProdi.text);
+                    cmd.parameters.addwithvalue("@TanggalDaftar", DateTime.Now);
+                    
+                    int result = cmd.executeNonQuery();
+
+                    if(result > 0)
+                    {
+                        MessageBox.Show("Data berhasil ditambahkan");
+                        clearform();
+                        btnload.Performclick();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Data Gagal Ditambahkan");
+                    }
+                    Catch (Exception ex)
+                        {
+                        MessageBox.Show("Terjadi Kesalahan " + ex.Message);
+                    }
+                }
+            }
+
         private void datagridview1_cellclick(object sender, EventArgs e)
         {
             if(e.RowIndex <= 0)
@@ -116,6 +179,11 @@ namespace CRUDMahasiswaADO
             cmbJK.items.add("L");
             cmbJK.Items.add("R");
 
-
+            datagridview1_selectionmode = datagridviewselectionmode.fullrowselect;
+            datagridview1_multiselect = false;
+            datagridview1.readonly = true;
+            datagridview1.allowuseraddrows = false;
+            datagridview1.autosizecolumnsmode = datagridviewautosizecolumnsmode.fill;
+            datagridview1_cellclick += datagridview1_cellclick;
         }
 }
