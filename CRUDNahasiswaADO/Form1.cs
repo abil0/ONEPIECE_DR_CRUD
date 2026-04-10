@@ -90,7 +90,14 @@ namespace CRUDMahasiswaADO
         private void datagridview1_cellclick(object sender, EventArgs e)
         {
             if(e.RowIndex <= 0)
-            { DataGridViewRow row =}
+            { DataGridViewRow row = datagridview1.Rows[e.RowIndex];
+                txtnim.Text = row.Cells["NIM"].Value.ToString();
+                txtnama.Text = row.Cells["Nama"].Value.ToString();
+                txtjeniskelamin.Text = row.Cells["JenisKelamin"].Value.ToString();
+                txttanggallahir.Text = row.Cells["TanggalLahir"].Value.ToString();
+                txtalamat.Text = row.Cells["Alamat"].Value.ToString();
+                txtkodeprodi.Text = row.Cells["KodeProdi"].Value.ToString();
+            }
 
         }
     }
