@@ -88,7 +88,7 @@ namespace CRUDMahasiswaADO
 
             }
 
-            PrivateFontCollection void btninsert_click(object sender, EventArgs e)
+            Private void btninsert_click(object sender, EventArgs e)
             {
                 try
                 {
@@ -143,12 +143,88 @@ namespace CRUDMahasiswaADO
                     {
                         MessageBox.Show("Data Gagal Ditambahkan");
                     }
-                    Catch (Exception ex)
-                        {
-                        MessageBox.Show("Terjadi Kesalahan " + ex.Message);
-                    }
+                }
+                 Catch (Exception ex)
+                    {
+                    MessageBox.Show("Terjadi Kesalahan " + ex.Message);
                 }
             }
+
+            Private void btnupdate_click(object sender, EventArgs e)
+            {
+                try
+                {
+                    if (conn.State == System.Data.ConnectionState.Closed)
+                    {
+                        conn.Open();
+                    }
+                    if (txtNIM.text == "")
+                    {
+                        MessageBox.Show("NIM tidak boleh kosong");
+                        txtNIM.Focus();
+                        return;
+                    }
+                    string query = "UPDATE Mahasiswa SET Nama = @Nama, JenisKelamin = @JenisKelamin, TanggalLahir = @TanggalLahir, Alamat = @Alamat, KodeProdi = @KodeProdi WHERE NIM = @NIM";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@Nama", txtNama.Text);
+                    cmd.Parameters.AddWithValue("@JenisKelamin", txtJenisKelamin.Text);
+                    cmd.Parameters.AddWithValue("@TanggalLahir", dtpTanggalLahir.Value.Date);
+                    cmd.Parameters.AddWithValue("@Alamat", txtAlamat.Text);
+                    cmd.Parameters.AddWithValue("@KodeProdi", txtkodeProdi.Text);
+                    cmd.Parameters.AddWithValue("@NIM", txtNIM.Text);
+                    int result = cmd.ExecuteNonQuery();
+                    if (result > 0)
+                    {
+                        MessageBox.Show("Data berhasil diupdate");
+                        clearform();
+                        btnload.PerformClick();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Data Gagal Diupdate");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Terjadi Kesalahan " + ex.Message);
+                }
+            }
+            Private void btndelete_click(object sender, EventArgs e)
+            {
+                try
+                {
+                    if (conn.State == System.Data.ConnectionState.Closed)
+                    {
+                        conn.Open();
+                    }
+                    DialogResult result = MessageBox.Show("Apakah Anda yakin ingin menghapus data ini?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                    if (resultconfirm == DialogResult.yes)
+                    {
+                        string query = "DELETE FROM Mahasiswa WHERE NIM = @NIM";
+                        SqlCommand cmd = new SqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@NIM", txtNIM.Text);
+
+                        int result = cmd.ExecuteNonQuery();
+                        if (result > 0)
+                        {
+                            MessageBox.Show("Data berhasil dihapus");
+                            clearform();
+                            btnload.PerformClick();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Data Gagal Dihapus");
+                        }
+                    }
+                }
+                  Catch (Exception ex)
+                {
+                    Messagebox.show("Terjadi Kesalahan " + ex.Message);
+                }
+
+            }
+          
 
         private void datagridview1_cellclick(object sender, EventArgs e)
         {
